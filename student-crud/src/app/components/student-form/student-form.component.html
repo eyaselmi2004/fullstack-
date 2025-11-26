@@ -1,0 +1,96 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div class="card shadow-lg">
+          <div class="card-header">
+            <h3 class="mb-0">
+              <i class="bi bi-person-plus-fill me-2"></i>
+              {{ isEdit ? 'Edit Student' : 'Add New Student' }}
+            </h3>
+          </div>
+          
+          <div class="card-body p-4">
+            <form [formGroup]="form" (ngSubmit)="onSubmit()">
+              
+              <!-- First Name -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-person me-1"></i> First Name
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control form-control-lg"
+                  formControlName="firstName"
+                  placeholder="Enter first name"
+                  [class.is-invalid]="form.controls['firstName'].invalid && form.controls['firstName'].touched"
+                  [class.is-valid]="form.controls['firstName'].valid && form.controls['firstName'].touched">
+                <div class="invalid-feedback" *ngIf="form.controls['firstName'].invalid && form.controls['firstName'].touched">
+                  <i class="bi bi-exclamation-circle me-1"></i>
+                  First name is required (minimum 2 characters)
+                </div>
+              </div>
+
+              <!-- Last Name -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-person me-1"></i> Last Name
+                </label>
+                <input 
+                  type="text" 
+                  class="form-control form-control-lg"
+                  formControlName="lastName"
+                  placeholder="Enter last name"
+                  [class.is-invalid]="form.controls['lastName'].invalid && form.controls['lastName'].touched"
+                  [class.is-valid]="form.controls['lastName'].valid && form.controls['lastName'].touched">
+                <div class="invalid-feedback" *ngIf="form.controls['lastName'].invalid && form.controls['lastName'].touched">
+                  <i class="bi bi-exclamation-circle me-1"></i>
+                  Last name is required (minimum 2 characters)
+                </div>
+              </div>
+
+              <!-- Birth Date -->
+              <div class="mb-4">
+                <label class="form-label fw-semibold">
+                  <i class="bi bi-calendar-event me-1"></i> Birth Date
+                </label>
+                <input 
+                  type="date" 
+                  class="form-control form-control-lg"
+                  formControlName="birthDate"
+                  [class.is-invalid]="form.controls['birthDate'].invalid && form.controls['birthDate'].touched"
+                  [class.is-valid]="form.controls['birthDate'].valid && form.controls['birthDate'].touched">
+                <div class="invalid-feedback" *ngIf="form.controls['birthDate'].hasError('required') && form.controls['birthDate'].touched">
+                  <i class="bi bi-exclamation-circle me-1"></i>
+                  Birth date is required
+                </div>
+                <div class="invalid-feedback" *ngIf="form.controls['birthDate'].hasError('underAge') && form.controls['birthDate'].touched">
+                  <i class="bi bi-exclamation-circle me-1"></i>
+                  Student must be at least 20 years old
+                </div>
+              </div>
+
+              <!-- Buttons -->
+              <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                <button 
+                  class="btn btn-outline-secondary btn-lg px-4" 
+                  type="button" 
+                  (click)="onCancel()">
+                  <i class="bi bi-x-circle me-2"></i>
+                  Cancel
+                </button>
+                <button 
+                  class="btn btn-primary btn-lg px-4" 
+                  type="submit" 
+                  [disabled]="form.invalid">
+                  <i class="bi bi-check-circle me-2"></i>
+                  {{ isEdit ? 'Update' : 'Save' }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

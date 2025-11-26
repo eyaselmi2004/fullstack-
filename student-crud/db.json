@@ -1,0 +1,28 @@
+{
+  "students": [
+    {
+      "firstName": "Amal",
+      "lastName": "Ben Ali",
+      "birthDate": "2000-02-01",
+      "id": "1"
+    },
+    {
+      "id": "3",
+      "firstName": "Fatima",
+      "lastName": "Gharbi",
+      "birthDate": "2001-08-20"
+    },
+    {
+      "firstName": "Eya",
+      "lastName": "selmi",
+      "birthDate": "2000-02-01",
+      "id": "5644"
+    },
+    {
+      "id": "5937",
+      "firstName": "asma",
+      "lastName": "nouri",
+      "birthDate": "2005-10-31"
+    }
+  ]
+}
