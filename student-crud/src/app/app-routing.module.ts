@@ -4,10 +4,13 @@ import { StudentsListComponent } from
 './components/students-list/students-list.component';
 import { StudentFormComponent } from
 './components/student-form/student-form.component';
+import { AuthGuard } from './guards/auth.guard';
+
 const routes: Routes = [
 { path: '', component: StudentsListComponent },
 { path: 'add', component: StudentFormComponent },
-{ path: 'edit/:id', component: StudentFormComponent },
+{ path: '', component: StudentsListComponent, canActivate: [AuthGuard] },
+{ path: 'edit/:id', component: StudentFormComponent }
 ];
 @NgModule({
 imports: [RouterModule.forRoot(routes)],

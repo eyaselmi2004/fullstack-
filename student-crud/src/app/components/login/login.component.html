@@ -1,0 +1,28 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2 class="title">Connexion</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <div class="form-group">
+        <label for="username">Nom d'utilisateur</label>
+        <input id="username" type="text" formControlName="username" placeholder="Entrez votre nom d'utilisateur">
+        <div *ngIf="form.controls['username'].invalid && form.controls['username'].touched" class="error">
+          Nom d'utilisateur requis
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Mot de passe</label>
+        <input id="password" type="password" formControlName="password" placeholder="Entrez votre mot de passe">
+        <div *ngIf="form.controls['password'].invalid && form.controls['password'].touched" class="error">
+          Mot de passe requis
+        </div>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+
+      <button type="submit" [disabled]="form.invalid">Se connecter</button>
+    </form>
+  </div>
+</div>
